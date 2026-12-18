@@ -21,11 +21,11 @@ Data is stored in `data/db.json`, auto-created and seeded on first run (gitignor
 
 | Account | Username / Email | Password |
 |---|---|---|
-| **Admin** | `admin` | `Janam@2026#Seva` |
+| **Admin** | `admin` | Set via `ADMIN_PASSWORD` env var before first run, otherwise a random password is printed once in the server console on first start |
 | Sample member 1 (Pending) | `sample1@example.com` | `Sample@123` |
 | Sample member 2 (Pending) | `sample2@example.com` | `Sample@123` |
 
-> 🔐 **Change the admin password immediately after first login:** Member Sign In → Admin Sign In → Settings → Change admin password. The sample members exist so you can try the approval flow; delete them from Admin → Members when done.
+> 🔐 **Admin password:** start with `ADMIN_PASSWORD=your-strong-password npm start` on first run, or copy the random password printed in the console. Change it after first login: Member Sign In → Admin Sign In → Settings → Change admin password. The sample members exist so you can try the approval flow; delete them from Admin → Members when done.
 
 Admin sign-in: **Member Sign In → Admin Sign In**, or the **Admin** link in the footer.
 

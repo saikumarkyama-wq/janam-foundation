@@ -37,7 +37,12 @@ function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
 
 /* ---------------- seed data ---------------- */
 function seedDb() {
-  const adminPw = hashPassword('Janam@2026#Seva');
+  // Admin password: set ADMIN_PASSWORD env var before first run, otherwise a
+  // random one is generated and printed once to the server console.
+  const generated = !process.env.ADMIN_PASSWORD;
+  const adminPassword = process.env.ADMIN_PASSWORD || crypto.randomBytes(12).toString('base64url');
+  if (generated) console.log('\n  Admin account created — username: admin  password: ' + adminPassword + '\n  Save it now; it will not be shown again. Change it in Admin -> Settings.\n');
+  const adminPw = hashPassword(adminPassword);
   const samplePw = hashPassword('Sample@123');
   return {
     admin: { username: 'admin', salt: adminPw.salt, passwordHash: adminPw.hash },
