@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Janam Foundation — జనం ఫౌండేషన్</title>
+<meta name="description" content="Janam Foundation: education, healthcare and food relief for people in need.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#177245;--green-dark:#0e5230;--orange:#f28c28;--cream:#fff8ef;--ink:#21312a;--muted:#5c6f66;--line:#e3e8e2;--red:#b3261e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,"Noto Sans Telugu",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+[lang="te"]{font-family:"Noto Sans Telugu",Inter,system-ui,sans-serif}
+a{color:var(--green)}img{max-width:100%;display:block}
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.navwrap{max-width:1160px;margin:auto;display:flex;align-items:center;gap:18px;padding:12px 18px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.15rem;color:var(--green-dark);text-decoration:none}
+.brand span{color:var(--orange)}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav button{background:none;border:0;padding:8px 11px;font:inherit;font-weight:600;cursor:pointer;border-radius:8px;color:var(--ink)}
+nav button:hover,nav button.active{background:var(--cream);color:var(--green-dark)}
+.btn{display:inline-block;background:var(--orange);color:#fff;border:0;padding:11px 22px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(.95)}.btn.green{background:var(--green)}.btn.ghost{background:#fff;color:var(--green-dark);border:1px solid var(--line)}
+.btn.small{padding:6px 14px;font-size:.9rem}.btn.danger{background:var(--red)}
+main{max-width:1160px;margin:auto;padding:0 18px 60px}
+.page{display:none}.page.active{display:block}
+.hero{margin:0 -18px;padding:72px 18px;color:#fff;background:linear-gradient(rgba(10,60,35,.72),rgba(10,60,35,.55)),url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1600&q=80') center/cover}
+.hero .inner{max-width:760px;margin:auto;text-align:center}
+.hero h1{font-size:clamp(1.9rem,5vw,3.2rem);line-height:1.25;margin:.2em 0}
+.hero p{font-size:1.12rem}.hero .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+section{padding:44px 0 8px}h2{color:var(--green-dark);font-size:1.7rem;margin:.2em 0 .5em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:16px;padding:22px;background:#fff}
+.card h3{margin:.1em 0 .4em;color:var(--green-dark)}
+.band{margin:44px -18px 0;padding:40px 18px;background:var(--cream);text-align:center}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.gallery-grid figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.gallery-grid img{height:180px;width:100%;object-fit:cover}
+.gallery-grid figcaption{padding:10px 14px;font-size:.93rem}
+.chip{font-size:.75rem;font-weight:700;color:var(--green-dark);background:#e6f3ec;padding:2px 9px;border-radius:999px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;font:inherit;font-weight:600;cursor:pointer}
+.filters button.active{background:var(--green);color:#fff;border-color:var(--green)}
+form .field{margin-bottom:14px}label{display:block;font-weight:600;margin-bottom:5px}
+input,select,textarea{width:100%;padding:11px 13px;border:1px solid #c9d4cc;border-radius:10px;font:inherit;background:#fff}
+textarea{min-height:110px;resize:vertical}
+.formbox{max-width:560px;margin:24px auto;border:1px solid var(--line);border-radius:16px;padding:26px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}
+.tabs button.active{background:var(--green);color:#fff}
+.notice{padding:13px 16px;border-radius:12px;margin:14px 0;display:none}
+.notice.ok{display:block;background:#e6f3ec;color:var(--green-dark)}
+.notice.err{display:block;background:#fdecea;color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tablewrap{overflow-x:auto}
+.status{font-weight:700}.status.Pending{color:#b26a00}.status.Approved{color:var(--green)}
+.status.Rejected{color:var(--red)}.status.Suspended{color:#6a4bc4}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+.stat b{display:block;font-size:1.8rem;color:var(--green-dark)}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap}
+footer{background:var(--green-dark);color:#eaf4ee;margin-top:60px}
+.footwrap{max-width:1160px;margin:auto;padding:36px 18px;display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:#ffd9a8}
+.muted{color:var(--muted)}.center{text-align:center}
+@media(max-width:640px){nav{margin-left:0}.hero{padding:52px 16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="navwrap">
+    <a class="brand" href="#" data-page="home">జనం <span>ఫౌండేషన్</span> · Janam Foundation</a>
+    <nav id="mainNav">
+      <button data-page="home" class="active">హోమ్</button>
+      <button data-page="about">About</button>
+      <button data-page="causes">Our Causes</button>
+      <button data-page="help">How We Help</button>
+      <button data-page="gallery">Gallery</button>
+      <button data-page="contact">Contact</button>
+      <button data-page="donate">Donate</button>
+      <button data-page="member" id="memberNavBtn">Member Sign In</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HOME (Telugu) -->
+  <div class="page active" id="page-home" lang="te">
+    <div class="hero"><div class="inner">
+      <div class="chip">జనం ఫౌండేషన్ · Janam Foundation</div>
+      <h1 id="heroTitleTe"></h1>
+      <p id="heroTextTe"></p>
+      <div class="actions">
+        <button class="btn" data-page="donate">విరాళం ఇవ్వండి</button>
+        <button class="btn ghost" data-page="causes">మా కార్యక్రమాలు</button>
+      </div>
+    </div></div>
+    <section>
+      <h2>మా గురించి</h2>
+      <p id="aboutTe"></p>
+      <button class="btn green small" data-page="about">మరింత తెలుసుకోండి</button>
+    </section>
+    <section>
+      <h2>మా కార్యక్రమాలు</h2>
+      <div class="grid" id="causesTe"></div>
+    </section>
+    <section>
+      <h2>మీ విరాళం ఎలా సహాయపడుతుంది?</h2>
+      <div class="grid">
+        <div class="card"><h3>₹500</h3><p>ఒక పిల్లవాడికి పాఠశాల సామగ్రి అందిస్తుంది.</p></div>
+        <div class="card"><h3>₹1,000</h3><p>ఒక కుటుంబానికి నెల రేషన్ కిట్ అందిస్తుంది.</p></div>
+        <div class="card"><h3>₹2,500</h3><p>ఆరోగ్య శిబిరంలో మందుల సహాయానికి తోడ్పడుతుంది.</p></div>
+      </div>
+    </section>
+    <section>
+      <h2>గ్యాలరీ</h2>
+      <div class="gallery-grid" id="galleryPreview"></div>
+      <p class="center" style="margin-top:18px"><button class="btn ghost" data-page="gallery">అన్ని ఫోటోలు చూడండి</button></p>
+    </section>
+    <div class="band">
+      <h2>స్వచ్ఛంద సేవకుడిగా చేరండి</h2>
+      <p>మీ సమయం, మీ సేవ — సమాజానికి అదే గొప్ప బహుమతి. సభ్యుడిగా నమోదు చేసుకోండి.</p>
+      <button class="btn green" data-page="member">సభ్యుడిగా చేరండి</button>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="page" id="page-about">
+    <section><h2>About Janam Foundation</h2><p id="aboutEn"></p>
+    <div class="grid">
+      <div class="card"><h3>Our Mission</h3><p>To reach people in need with education, healthcare and food support — consistently and with dignity.</p></div>
+      <div class="card"><h3>Our Vision</h3><p>A community where no child misses school, no family goes hungry, and timely healthcare is within everyone's reach.</p></div>
+      <div class="card"><h3>Our Values</h3><p>Compassion, transparency and service. Every contribution is used where it is needed most.</p></div>
+    </div></section>
+  </div>
+
+  <!-- CAUSES -->
+  <div class="page" id="page-causes">
+    <section><h2>Our Causes</h2><div class="grid" id="causesEn"></div></section>
+  </div>
+
+  <!-- HOW WE HELP -->
+  <div class="page" id="page-help">
+    <section><h2>How We Help</h2>
+    <div class="grid">
+      <div class="card"><h3>1. Identify</h3><p>We work with local communities to find families and children who need support most.</p></div>
+      <div class="card"><h3>2. Support</h3><p>Education kits, health camps, medicines and food relief reach beneficiaries directly.</p></div>
+      <div class="card"><h3>3. Follow up</h3><p>We stay in touch, track progress and keep helping until families are self-reliant.</p></div>
+    </div></section>
+  </div>
+
+  <!-- GALLERY -->
+  <div class="page" id="page-gallery">
+    <section><h2>Gallery</h2>
+      <div class="filters" id="galleryFilters"></div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="page" id="page-contact">
+    <section><h2>Contact Us</h2>
+      <p><strong>Email:</strong> <span id="contactEmail"></span><br>
+      <strong>Phone:</strong> <span id="contactPhone"></span><br>
+      <strong>Address:</strong> <span id="contactAddress"></span></p>
+      <div class="formbox">
+        <div class="notice" id="contactNotice"></div>
+        <form id="contactForm">
+          <div class="field"><label for="cName">Name</label><input id="cName" required maxlength="120"></div>
+          <div class="field"><label for="cEmail">Email</label><input id="cEmail" type="email" required maxlength="160"></div>
+          <div class="field"><label for="cMsg">Message</label><textarea id="cMsg" required maxlength="2000"></textarea></div>
+          <button class="btn green" type="submit">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- DONATE -->
+  <div class="page" id="page-donate">
+    <section><h2>Donate</h2>
+      <p class="muted">Online payment is not enabled yet. Submit a pledge and our team will contact you to complete your donation.</p>
+      <div class="formbox">
+        <div class="notice" id="donateNotice"></div>
+        <form id="donateForm">
+          <div class="field"><label for="dName">Name</label><input id="dName" required maxlength="120"></div>
+          <div class="field"><label for="dEmail">Email</label><input id="dEmail" type="email" required maxlength="160"></div>
+          <div class="field"><label for="dAmount">Amount (₹)</label><input id="dAmount" type="number" min="1" step="1" required></div>
+          <div class="field"><label for="dCause">Cause</label>
+            <select id="dCause"><option>General</option><option>Education</option><option>Healthcare</option><option>Food Relief</option></select></div>
+          <div class="field"><label for="dNote">Note (optional)</label><textarea id="dNote" maxlength="500"></textarea></div>
+          <button class="btn" type="submit">Pledge Donation</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- MEMBER -->
+  <div class="page" id="page-member">
+    <section><h2>Member Sign In</h2>
+      <div id="memberArea"></div>
+      <div class="tabs" id="memberTabs">
+        <button data-tab="signin" class="active">Sign In</button>
+        <button data-tab="register">Register</button>
+        <button data-tab="admin">Admin Sign In</button>
+      </div>
+      <div class="formbox" id="tab-signin">
+        <div class="notice" id="loginNotice"></div>
+        <form id="loginForm">
+          <div class="field"><label for="lEmail">Email</label><input id="lEmail" type="email" required></div>
+          <div class="field"><label for="lPass">Password</label><input id="lPass" type="password" required></div>
+          <button class="btn green" type="submit">Sign In</button>
+        </form>
+      </div>
+      <div class="formbox" id="tab-register" hidden>
+        <div class="notice" id="registerNotice"></div>
+        <form id="registerForm">
+          <div class="field"><label for="rName">Full name</label><input id="rName" required maxlength="120"></div>
+          <div class="field"><label for="rEmail">Email</label><input id="rEmail" type="email" required maxlength="160"></div>
+          <div class="field"><label for="rPhone">Phone</label><input id="rPhone" maxlength="30"></div>
+          <div class="field"><label for="rPass">Password (min 8 characters)</label><input id="rPass" type="password" required minlength="8"></div>
+          <button class="btn green" type="submit">Register</button>
+          <p class="muted">New members stay <strong>Pending</strong> until the admin approves them.</p>
+        </form>
+      </div>
+      <div class="formbox" id="tab-admin" hidden>
+        <div class="notice" id="adminNotice"></div>
+        <form id="adminLoginForm">
+          <div class="field"><label for="aUser">Admin username</label><input id="aUser" required></div>
+          <div class="field"><label for="aPass">Admin password</label><input id="aPass" type="password" required></div>
+          <button class="btn" type="submit">Admin Sign In</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- ADMIN -->
+  <div class="page" id="page-admin">
+    <section>
+      <h2>Admin Dashboard</h2>
+      <p><button class="btn ghost small" id="adminLogout">Sign out (admin)</button></p>
+      <div class="tabs" id="adminTabs">
+        <button data-atab="dashboard" class="active">Dashboard</button>
+        <button data-atab="members">Members</button>
+        <button data-atab="logins">Login Activity</button>
+        <button data-atab="content">Website Content</button>
+        <button data-atab="gallery">Gallery</button>
+        <button data-atab="messages">Messages</button>
+        <button data-atab="pledges">Donation Pledges</button>
+        <button data-atab="settings">Settings</button>
+      </div>
+      <div class="notice" id="adminAreaNotice"></div>
+      <div id="atab-dashboard"></div>
+      <div id="atab-members" hidden></div>
+      <div id="atab-logins" hidden></div>
+      <div id="atab-content" hidden></div>
+      <div id="atab-gallery" hidden></div>
+      <div id="atab-messages" hidden></div>
+      <div id="atab-pledges" hidden></div>
+      <div id="atab-settings" hidden>
+        <div class="formbox" style="margin:0">
+          <h3>Change admin password</h3>
+          <form id="changePassForm">
+            <div class="field"><label for="cpCurrent">Current password</label><input id="cpCurrent" type="password" required></div>
+            <div class="field"><label for="cpNew">New password (min 10 characters)</label><input id="cpNew" type="password" required minlength="10"></div>
+            <button class="btn green" type="submit">Change Password</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="footwrap">
+    <div><strong>జనం ఫౌండేషన్ · Janam Foundation</strong><br><span id="footContact"></span></div>
+    <div>
+      <a href="#" data-page="about">About</a> · <a href="#" data-page="causes">Causes</a> ·
+      <a href="#" data-page="gallery">Gallery</a> · <a href="#" data-page="donate">Donate</a> ·
+      <a href="#" id="footerAdmin">Admin</a>
+    </div>
+  </div>
+</footer>
+<script>
+'use strict';
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function api(path, opts={}){
+  const res = await fetch(path, {headers:{'Content-Type':'application/json'}, ...opts});
+  let data = {}; try{ data = await res.json(); }catch{}
+  if(!res.ok) throw new Error(data.error || ('Request failed ('+res.status+')'));
+  return data;
+}
+function notice(id, msg, ok){
+  const el = document.getElementById(id);
+  el.textContent = msg; el.className = 'notice ' + (ok ? 'ok' : 'err');
+}
+function fmtDate(iso){ return iso ? new Date(iso).toLocaleString('en-IN') : '—'; }
+
+let siteContent = null, galleryItems = [], galleryFilter = 'All', currentUser = null;
+
+/* ---------- navigation ---------- */
+function showPage(name){
+  $$('.page').forEach(p=>p.classList.toggle('active', p.id==='page-'+name));
+  $$('#mainNav button').forEach(b=>b.classList.toggle('active', b.dataset.page===name));
+  window.scrollTo({top:0});
+}
+document.addEventListener('click', e=>{
+  const t = e.target.closest('[data-page]');
+  if(t){ e.preventDefault(); showPage(t.dataset.page); }
+});
+$('#footerAdmin').addEventListener('click', e=>{
+  e.preventDefault();
+  if(currentUser && currentUser.type==='admin'){ showPage('admin'); loadAdminTab('dashboard'); }
+  else { showPage('member'); switchMemberTab('admin'); }
+});
+
+/* ---------- public content ---------- */
+async function loadContent(){
+  const {content} = await api('/api/content');
+  siteContent = content;
+  $('#heroTitleTe').textContent = content.heroTitleTe;
+  $('#heroTextTe').textContent = content.heroTextTe;
+  $('#aboutTe').textContent = content.aboutTe;
+  $('#aboutEn').textContent = content.aboutEn;
+  $('#contactEmail').textContent = content.contactEmail;
+  $('#contactPhone').textContent = content.contactPhone;
+  $('#contactAddress').textContent = content.contactAddress;
+  $('#footContact').textContent = content.contactEmail + ' · ' + content.contactPhone;
+  $('#causesTe').innerHTML = content.causes.map(c=>
+    `<div class="card"><h3>${esc(c.titleTe)}</h3><p>${esc(c.descTe)}</p></div>`).join('');
+  $('#causesEn').innerHTML = content.causes.map(c=>
+    `<div class="card"><h3>${esc(c.titleEn)}</h3><p>${esc(c.descEn)}</p></div>`).join('');
+}
+function galleryCard(g){
+  return `<figure><img src="${esc(g.url)}" alt="${esc(g.caption)}" loading="lazy">
+    <figcaption><span class="chip">${esc(g.category)}</span><br>${esc(g.caption)}</figcaption></figure>`;
+}
+async function loadGallery(){
+  const {gallery} = await api('/api/gallery');
+  galleryItems = gallery;
+  $('#galleryPreview').innerHTML = gallery.slice(0,3).map(galleryCard).join('') || '<p>No photos yet.</p>';
+  const cats = ['All', ...new Set(gallery.map(g=>g.category))];
+  $('#galleryFilters').innerHTML = cats.map(c=>
+    `<button data-cat="${esc(c)}" class="${c===galleryFilter?'active':''}">${esc(c)}</button>`).join('');
+  $$('#galleryFilters button').forEach(b=>b.addEventListener('click',()=>{galleryFilter=b.dataset.cat;loadGallery();}));
+  const shown = galleryFilter==='All' ? gallery : gallery.filter(g=>g.category===galleryFilter);
+  $('#galleryGrid').innerHTML = shown.map(galleryCard).join('') || '<p>No photos in this category yet.</p>';
+}
+
+/* ---------- public forms ---------- */
+$('#contactForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  try{
+    const r = await api('/api/contact',{method:'POST',body:JSON.stringify({
+      name:$('#cName').value,email:$('#cEmail').value,message:$('#cMsg').value})});
+    notice('contactNotice', r.message, true); e.target.reset();
+  }catch(err){ notice('contactNotice', err.message, false); }
+});
+$('#donateForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  try{
+    const r = await api('/api/donate',{method:'POST',body:JSON.stringify({
+      name:$('#dName').value,email:$('#dEmail').value,amount:Number($('#dAmount').value),
+      cause:$('#dCause').value,note:$('#dNote').value})});
+    notice('donateNotice', r.message, true); e.target.reset();
+  }catch(err){ notice('donateNotice', err.message, false); }
+});
+
+/* ---------- member auth ---------- */
+function switchMemberTab(tab){
+  $$('#memberTabs button').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+  ['signin','register','admin'].forEach(t=>{ document.getElementById('tab-'+t).hidden = t!==tab; });
+}
+$$('#memberTabs button').forEach(b=>b.addEventListener('click',()=>switchMemberTab(b.dataset.tab)));
+
+async function refreshMe(){
+  const {user} = await api('/api/me');
+  currentUser = user;
+  const area = $('#memberArea');
+  if(user && user.type==='member'){
+    $('#memberNavBtn').textContent = 'My Account';
+    area.innerHTML = `<div class="card"><h3>Welcome, ${esc(user.name)}</h3>
+      <p>Email: ${esc(user.email)}<br>Status: <span class="status ${esc(user.status)}">${esc(user.status)}</span><br>
+      Last login: ${esc(fmtDate(user.lastLogin))} · Total logins: ${esc(user.loginCount)}</p>
+      <button class="btn ghost small" id="memberLogout">Sign out</button></div>`;
+    $('#memberLogout').addEventListener('click', async ()=>{
+      await api('/api/logout',{method:'POST'}); await refreshMe(); showPage('home');
+    });
+  } else if(user && user.type==='admin'){
+    area.innerHTML = `<div class="card"><h3>Signed in as Admin</h3>
+      <button class="btn green small" id="goAdmin">Open Admin Dashboard</button></div>`;
+    $('#goAdmin').addEventListener('click',()=>{showPage('admin');loadAdminTab('dashboard');});
+  } else {
+    $('#memberNavBtn').textContent = 'Member Sign In';
+    area.innerHTML = '';
+  }
+}
+$('#registerForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  try{
+    const r = await api('/api/register',{method:'POST',body:JSON.stringify({
+      name:$('#rName').value,email:$('#rEmail').value,phone:$('#rPhone').value,password:$('#rPass').value})});
+    notice('registerNotice', r.message, true); e.target.reset();
+  }catch(err){ notice('registerNotice', err.message, false); }
+});
+$('#loginForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  try{
+    const r = await api('/api/login',{method:'POST',body:JSON.stringify({
+      email:$('#lEmail').value,password:$('#lPass').value})});
+    notice('loginNotice', r.message, true); e.target.reset(); await refreshMe();
+  }catch(err){ notice('loginNotice', err.message, false); }
+});
+$('#adminLoginForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  try{
+    await api('/api/admin/login',{method:'POST',body:JSON.stringify({
+      username:$('#aUser').value,password:$('#aPass').value})});
+    e.target.reset(); await refreshMe(); showPage('admin'); loadAdminTab('dashboard');
+  }catch(err){ notice('adminNotice', err.message, false); }
+});
+$('#adminLogout').addEventListener('click', async ()=>{
+  await api('/api/admin/logout',{method:'POST'}); await refreshMe(); showPage('home');
+});
+
+/* ---------- admin ---------- */
+let adminTab = 'dashboard';
+$$('#adminTabs button').forEach(b=>b.addEventListener('click',()=>loadAdminTab(b.dataset.atab)));
+function loadAdminTab(tab){
+  adminTab = tab;
+  $$('#adminTabs button').forEach(b=>b.classList.toggle('active', b.dataset.atab===tab));
+  ['dashboard','members','logins','content','gallery','messages','pledges','settings']
+    .forEach(t=>{ document.getElementById('atab-'+t).hidden = t!==tab; });
+  ({dashboard:renderStats, members:renderMembers, logins:renderLogins, content:renderContentAdmin,
+    gallery:renderGalleryAdmin, messages:renderMessages, pledges:renderPledges,
+    settings:()=>{}})[tab]().catch(err=>notice('adminAreaNotice', err.message, false));
+}
+async function renderStats(){
+  const {stats} = await api('/api/admin/stats');
+  const items = [['Total members',stats.totalMembers],['Pending approval',stats.pending],
+    ['Approved',stats.approved],['Rejected',stats.rejected],['Suspended',stats.suspended],
+    ['Login attempts',stats.loginAttempts],['Successful logins',stats.successfulLogins],
+    ['Gallery items',stats.galleryItems],['Messages',stats.messages],
+    ['Pledges',stats.pledges],['Pledged ₹',stats.pledgeTotal]];
+  $('#atab-dashboard').innerHTML = '<div class="stats">' +
+    items.map(([k,v])=>`<div class="stat"><b>${esc(v)}</b>${esc(k)}</div>`).join('') + '</div>';
+}
+async function renderMembers(){
+  const el = $('#atab-members');
+  el.innerHTML = `<div class="field" style="max-width:380px"><label for="memberSearch">Search members</label>
+    <input id="memberSearch" placeholder="Name, email or status"></div><div id="memberTable"></div><div id="memberDetail"></div>`;
+  const draw = async ()=>{
+    const q = encodeURIComponent($('#memberSearch').value || '');
+    const {members} = await api('/api/admin/members?search='+q);
+    $('#memberTable').innerHTML = members.length ? `<div class="tablewrap"><table>
+      <tr><th>Name</th><th>Email</th><th>Status</th><th>Joined</th><th>Last login</th><th>Logins</th><th>Actions</th></tr>
+      ${members.map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.email)}</td>
+        <td class="status ${esc(m.status)}">${esc(m.status)}</td><td>${esc(fmtDate(m.createdAt))}</td>
+        <td>${esc(fmtDate(m.lastLogin))}</td><td>${esc(m.loginCount)}</td>
+        <td><div class="row-actions">
+          <button class="btn ghost small" data-view="${esc(m.id)}">View</button>
+          ${m.status!=='Approved'?`<button class="btn green small" data-status="Approved" data-id="${esc(m.id)}">Approve</button>`:''}
+          ${m.status==='Pending'?`<button class="btn ghost small" data-status="Rejected" data-id="${esc(m.id)}">Reject</button>`:''}
+          ${m.status==='Approved'?`<button class="btn ghost small" data-status="Suspended" data-id="${esc(m.id)}">Suspend</button>`:''}
+          ${m.status==='Suspended'||m.status==='Rejected'?`<button class="btn green small" data-status="Approved" data-id="${esc(m.id)}">Reactivate</button>`:''}
+          <button class="btn danger small" data-del="${esc(m.id)}">Delete</button>
+        </div></td></tr>`).join('')}</table></div>` : '<p>No members found.</p>';
+    $$('#memberTable [data-status]').forEach(b=>b.addEventListener('click', async ()=>{
+      await api('/api/admin/members/'+b.dataset.id+'/status',{method:'PATCH',body:JSON.stringify({status:b.dataset.status})});
+      notice('adminAreaNotice','Member '+b.dataset.status+'.',true); draw();
+    }));
+    $$('#memberTable [data-del]').forEach(b=>b.addEventListener('click', async ()=>{
+      if(!confirm('Delete this member permanently?')) return;
+      await api('/api/admin/members/'+b.dataset.del,{method:'DELETE'});
+      notice('adminAreaNotice','Member deleted.',true); draw();
+    }));
+    $$('#memberTable [data-view]').forEach(b=>b.addEventListener('click', async ()=>{
+      const {member, loginHistory} = await api('/api/admin/members/'+b.dataset.view);
+      $('#memberDetail').innerHTML = `<div class="card" style="margin-top:18px"><h3>${esc(member.name)}</h3>
+        <p>Email: ${esc(member.email)}<br>Phone: ${esc(member.phone||'—')}<br>
+        Status: <span class="status ${esc(member.status)}">${esc(member.status)}</span><br>
+        Joined: ${esc(fmtDate(member.createdAt))}<br>Last login: ${esc(fmtDate(member.lastLogin))}<br>
+        Login count: ${esc(member.loginCount)}</p>
+        <h4>Login history</h4>${loginHistory.length?`<div class="tablewrap"><table>
+          <tr><th>Time</th><th>Result</th><th>Reason</th></tr>
+          ${loginHistory.map(a=>`<tr><td>${esc(fmtDate(a.timestamp))}</td>
+            <td>${a.success?'Success':'Failed'}</td><td>${esc(a.reason)}</td></tr>`).join('')}
+          </table></div>`:'<p>No login attempts yet.</p>'}</div>`;
+    }));
+  };
+  $('#memberSearch').addEventListener('input', draw);
+  await draw();
+}
+async function renderLogins(){
+  const {loginActivity} = await api('/api/admin/login-activity');
+  $('#atab-logins').innerHTML = loginActivity.length ? `<div class="tablewrap"><table>
+    <tr><th>Time</th><th>Email</th><th>Result</th><th>Reason</th></tr>
+    ${loginActivity.map(a=>`<tr><td>${esc(fmtDate(a.timestamp))}</td><td>${esc(a.email)}</td>
+      <td>${a.success?'Success':'Failed'}</td><td>${esc(a.reason)}</td></tr>`).join('')}</table></div>`
+    : '<p>No login attempts recorded yet.</p>';
+}
+async function renderContentAdmin(){
+  if(!siteContent) await loadContent();
+  const c = siteContent;
+  const field = (id,label,val,area)=>`<div class="field"><label for="${id}">${esc(label)}</label>`+
+    (area?`<textarea id="${id}">${esc(val)}</textarea>`:`<input id="${id}" value="${esc(val)}">`)+'</div>';
+  $('#atab-content').innerHTML = `<form id="contentForm" style="max-width:760px">
+    ${field('ctHeroTitleTe','Hero title (Telugu)',c.heroTitleTe)}
+    ${field('ctHeroTextTe','Hero text (Telugu)',c.heroTextTe,true)}
+    ${field('ctHeroTitleEn','Hero title (English)',c.heroTitleEn)}
+    ${field('ctHeroTextEn','Hero text (English)',c.heroTextEn,true)}
+    ${field('ctAboutTe','About (Telugu)',c.aboutTe,true)}
+    ${field('ctAboutEn','About (English)',c.aboutEn,true)}
+    ${c.causes.map((cause,i)=>`<fieldset style="border:1px solid var(--line);border-radius:12px;margin-bottom:14px">
+      <legend>Cause ${i+1}: ${esc(cause.titleEn)}</legend>
+      ${field('causeTitleEn'+i,'Title (English)',cause.titleEn)}
+      ${field('causeDescEn'+i,'Description (English)',cause.descEn,true)}
+      ${field('causeTitleTe'+i,'Title (Telugu)',cause.titleTe)}
+      ${field('causeDescTe'+i,'Description (Telugu)',cause.descTe,true)}</fieldset>`).join('')}
+    ${field('ctEmail','Contact email',c.contactEmail)}
+    ${field('ctPhone','Contact phone',c.contactPhone)}
+    ${field('ctAddress','Contact address',c.contactAddress,true)}
+    <button class="btn green" type="submit">Save Content</button></form>`;
+  $('#contentForm').addEventListener('submit', async e=>{
+    e.preventDefault();
+    const causes = c.causes.map((cause,i)=>({key:cause.key,
+      titleEn:$('#causeTitleEn'+i).value, descEn:$('#causeDescEn'+i).value,
+      titleTe:$('#causeTitleTe'+i).value, descTe:$('#causeDescTe'+i).value}));
+    try{
+      const r = await api('/api/admin/content',{method:'PUT',body:JSON.stringify({
+        heroTitleTe:$('#ctHeroTitleTe').value, heroTextTe:$('#ctHeroTextTe').value,
+        heroTitleEn:$('#ctHeroTitleEn').value, heroTextEn:$('#ctHeroTextEn').value,
+        aboutTe:$('#ctAboutTe').value, aboutEn:$('#ctAboutEn').value, causes,
+        contactEmail:$('#ctEmail').value, contactPhone:$('#ctPhone').value,
+        contactAddress:$('#ctAddress').value})});
+      notice('adminAreaNotice', r.message, true); await loadContent();
+    }catch(err){ notice('adminAreaNotice', err.message, false); }
+  });
+}
+async function renderGalleryAdmin(){
+  await loadGallery();
+  $('#atab-gallery').innerHTML = `
+    <form id="galleryAdd" class="formbox" style="margin:0 0 22px">
+      <h3>Add gallery photo (by image URL)</h3>
+      <div class="field"><label for="gUrl">Image URL</label><input id="gUrl" required placeholder="https://..."></div>
+      <div class="field"><label for="gCaption">Caption</label><input id="gCaption" maxlength="200"></div>
+      <div class="field"><label for="gCategory">Category</label>
+        <select id="gCategory"><option>Education</option><option>Healthcare</option><option>Food Relief</option></select></div>
+      <button class="btn green" type="submit">Add Photo</button>
+    </form>
+    <div class="gallery-grid">${galleryItems.map(g=>`<figure><img src="${esc(g.url)}" alt="${esc(g.caption)}">
+      <figcaption><span class="chip">${esc(g.category)}</span><br>${esc(g.caption)}
+      <div class="row-actions" style="margin-top:8px">
+        <button class="btn ghost small" data-gedit="${esc(g.id)}">Edit</button>
+        <button class="btn danger small" data-gdel="${esc(g.id)}">Delete</button>
+      </div></figcaption></figure>`).join('') || '<p>No gallery items yet.</p>'}</div>`;
+  $('#galleryAdd').addEventListener('submit', async e=>{
+    e.preventDefault();
+    try{
+      await api('/api/admin/gallery',{method:'POST',body:JSON.stringify({
+        url:$('#gUrl').value,caption:$('#gCaption').value,category:$('#gCategory').value})});
+      notice('adminAreaNotice','Gallery item added.',true); renderGalleryAdmin();
+    }catch(err){ notice('adminAreaNotice', err.message, false); }
+  });
+  $$('#atab-gallery [data-gdel]').forEach(b=>b.addEventListener('click', async ()=>{
+    if(!confirm('Delete this gallery photo?')) return;
+    await api('/api/admin/gallery/'+b.dataset.gdel,{method:'DELETE'});
+    notice('adminAreaNotice','Gallery item deleted.',true); renderGalleryAdmin();
+  }));
+  $$('#atab-gallery [data-gedit]').forEach(b=>b.addEventListener('click', async ()=>{
+    const item = galleryItems.find(g=>g.id===b.dataset.gedit);
+    const caption = prompt('Caption', item.caption); if(caption===null) return;
+    const category = prompt('Category (Education / Healthcare / Food Relief)', item.category);
+    if(category===null) return;
+    await api('/api/admin/gallery/'+item.id,{method:'PUT',body:JSON.stringify({caption,category})});
+    notice('adminAreaNotice','Gallery item updated.',true); renderGalleryAdmin();
+  }));
+}
+async function renderMessages(){
+  const {messages} = await api('/api/admin/messages');
+  $('#atab-messages').innerHTML = messages.length ? `<div class="tablewrap"><table>
+    <tr><th>Time</th><th>Name</th><th>Email</th><th>Message</th></tr>
+    ${messages.map(m=>`<tr><td>${esc(fmtDate(m.createdAt))}</td><td>${esc(m.name)}</td>
+      <td>${esc(m.email)}</td><td>${esc(m.message)}</td></tr>`).join('')}</table></div>`
+    : '<p>No contact messages yet.</p>';
+}
+async function renderPledges(){
+  const {pledges} = await api('/api/admin/pledges');
+  $('#atab-pledges').innerHTML = pledges.length ? `<div class="tablewrap"><table>
+    <tr><th>Time</th><th>Name</th><th>Email</th><th>Amount ₹</th><th>Cause</th><th>Note</th></tr>
+    ${pledges.map(p=>`<tr><td>${esc(fmtDate(p.createdAt))}</td><td>${esc(p.name)}</td><td>${esc(p.email)}</td>
+      <td>${esc(p.amount)}</td><td>${esc(p.cause)}</td><td>${esc(p.note||'')}</td></tr>`).join('')}</table></div>`
+    : '<p>No donation pledges yet.</p>';
+}
+$('#changePassForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  try{
+    const r = await api('/api/admin/change-password',{method:'POST',body:JSON.stringify({
+      currentPassword:$('#cpCurrent').value,newPassword:$('#cpNew').value})});
+    notice('adminAreaNotice', r.message, true); e.target.reset();
+  }catch(err){ notice('adminAreaNotice', err.message, false); }
+});
+
+/* ---------- init ---------- */
+(async ()=>{
+  try{ await loadContent(); await loadGallery(); await refreshMe(); }
+  catch(err){ console.error(err); }
+})();
+</script>
+</body>
+</html>
